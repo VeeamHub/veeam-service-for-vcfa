@@ -15,11 +15,12 @@ Commands:
                                (--all: every VCF Service)
   status  [SERVICE]            Show a service's status, resources and errors
   install [TAR|URL]            Upload a service package and install it
-                               (default: newest packages/*.tar; --upload-only to skip install).
+                               (default: newest veeam-portal-helper-*.tar in the current folder,
+                               then the repository root; --upload-only to skip install).
                                Accepts the EULA, package signatures and access grants
                                automatically, as the UI's Install wizard asks you to.
   upgrade [SERVICE] [TAR|URL]  Upgrade: upload the new version, uninstall the old, install the new
-                               (default: newest packages/*.tar)
+                               (default: as for install)
   uninstall [SERVICE]          Deactivate a service (it stays uploaded)
   delete  [SERVICE]            Uninstall if needed, then delete the service
                                (--all-inactive: delete every version that is not installed)
@@ -302,12 +303,24 @@ def looks_like_package(value):
     return value.endswith(".tar") or value.startswith(("https://", "http://", "oci://"))
 
 
+RELEASES_URL = "https://github.com/VeeamHub/veeam-service-for-vcfa/releases"
+PACKAGE_GLOB = "veeam-portal-helper-*.tar"
+
+
+def package_version_key(path):
+    """Sort key: the version in veeam-portal-helper-<version>.tar, compared number by number."""
+    version = os.path.basename(path)[len("veeam-portal-helper-"):-len(".tar")]
+    return [int(part) if part.isdigit() else -1 for part in version.split(".")]
+
+
 def default_package():
-    tars = sorted(glob.glob(os.path.join(ROOT, "packages", "*.tar")), key=os.path.getmtime)
-    if not tars:
-        raise SystemExit("No service package found in packages/. Download the repository again, "
-                         "or pass a .tar path or URL.")
-    return tars[-1]
+    """The highest-version package in the current folder, else in the repository root."""
+    for folder in (os.getcwd(), ROOT):
+        tars = glob.glob(os.path.join(folder, PACKAGE_GLOB))
+        if tars:
+            return max(tars, key=package_version_key)
+    raise SystemExit("No {} found in the current folder or {}. Download it from {}, "
+                     "or pass a .tar path or URL.".format(PACKAGE_GLOB, ROOT, RELEASES_URL))
 
 
 def read_package_info(tar_path):
@@ -688,7 +701,7 @@ def cmd_upgrade(client, args):
     """
     package = PackageSource(args.package, args, client.base_url)
     if not args.package:
-        print("Package: {} (newest in packages/)".format(os.path.relpath(package.value)))
+        print("Package: {} (newest found)".format(os.path.relpath(package.value)))
     # Default: the service the package itself names, else Veeam Portal Helper.
     service = args.service or (package.info[0] if package.info else None) or project_service_name()
     old = resolve_service(client, service, args.version, prefer_installed=True)
@@ -923,7 +936,7 @@ def parse_args(argv=None):
     p.set_defaults(func=cmd_status)
 
     p = sub.add_parser("install", help="upload a service package and install it")
-    p.add_argument("package", nargs="?", help="local .tar or https:// / oci:// URL (default: newest packages/*.tar)")
+    p.add_argument("package", nargs="?", help="local .tar or https:// / oci:// URL (default: newest veeam-portal-helper-*.tar here, then in the repository root)")
     p.add_argument("--upload-only", action="store_true", help="upload the package but do not install it")
     common(p, service=False)
     # install asks nothing (the EULA, signatures and access grants are accepted automatically);
@@ -936,11 +949,11 @@ def parse_args(argv=None):
                        usage="%(prog)s [options] [SERVICE] [TAR|URL]")
     common(p, service=False, yes=True)
     p.add_argument("--version", help="installed version to replace (default: the installed one)")
-    # None: newest packages/*.tar. One: the package if it looks like one (.tar or URL), else SERVICE.
+    # None: the default package. One: the package if it looks like one (.tar or URL), else SERVICE.
     # Two: SERVICE and package. (Two optional positionals are ambiguous to argparse.)
     p.add_argument("targets", nargs="*", metavar="[SERVICE] [TAR|URL]",
                    help="optional service ID or package name (default: the package's own name), then the "
-                        "local .tar or https:// / oci:// URL of the new version (default: newest packages/*.tar)")
+                        "local .tar or https:// / oci:// URL of the new version (default: as for install)")
     serving(p)
     p.set_defaults(func=cmd_upgrade)
 

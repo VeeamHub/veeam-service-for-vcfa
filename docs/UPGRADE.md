@@ -12,7 +12,9 @@ Protection** is unavailable for a few minutes. Plan it for a quiet time.
 
 ## Option 1: Command line (recommended)
 
-1. Download or pull this repository so the new `.tar` is in `packages/`.
+1. Download the new `.tar` and its `.sha256` file from the [latest release](https://github.com/VeeamHub/veeam-service-for-vcfa/releases/latest) into the
+   repository folder, and [check the download](INSTALL.md#check-the-download). Pull or download
+   the repository again too, for the newest script.
 2. Run:
    ```bash
    python3 scripts/manage_service.py upgrade

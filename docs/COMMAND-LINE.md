@@ -51,7 +51,7 @@ These override the file:
 | --- | --- |
 | `list [--all] [--json]` | Lists the uploaded versions of Veeam Portal Helper: version, status and state. `--all` lists every VCF service. |
 | `status [SERVICE] [--json]` | Shows the installed version's status, resources and errors. |
-| `install [TAR\|URL] [--upload-only]` | Uploads the package and installs it, accepting the license agreement, the unsigned package and the access grants. Waits until the service is **Healthy**. With no argument it uses the newest `.tar` in `packages/`. |
+| `install [TAR\|URL] [--upload-only]` | Uploads the package and installs it, accepting the license agreement, the unsigned package and the access grants. Waits until the service is **Healthy**. With no argument it uses the highest-version `veeam-portal-helper-*.tar` in the current folder, or else in the repository folder. Download packages from [Releases](https://github.com/VeeamHub/veeam-service-for-vcfa/releases). |
 | `upgrade [SERVICE] [TAR\|URL] [--yes]` | Uploads the new version, uninstalls the old one and installs the new one; reinstalls the old one if that fails. Then gives **Data Protection** back to the organizations that had it. Asks before uninstalling unless `--yes`. See [Upgrade](UPGRADE.md). |
 | `uninstall [SERVICE] [--yes]` | Uninstalls the service. It stays uploaded. |
 | `delete [SERVICE] [--force] [--yes]` | Deletes an uploaded version, uninstalling it first if needed. |
@@ -98,5 +98,5 @@ Install a specific package, served from this machine's address `192.0.2.10` (put
 version in place of `x.x.x.x.x`):
 
 ```bash
-python3 scripts/manage_service.py install packages/veeam-portal-helper-x.x.x.x.x.tar --serve-host 192.0.2.10
+python3 scripts/manage_service.py install veeam-portal-helper-x.x.x.x.x.tar --serve-host 192.0.2.10
 ```

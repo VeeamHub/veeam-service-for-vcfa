@@ -14,7 +14,8 @@ The service package is **not signed**, so VCFA shows it as unsigned during the i
 
 ## Check the download
 
-Download the newest `.tar` and its `.sha256` file from [packages](../packages) into the same folder.
+Download the `.tar` and its `.sha256` file from the [latest release](https://github.com/VeeamHub/veeam-service-for-vcfa/releases/latest) into the same
+folder.
 Then run this in that folder.
 
 macOS and Linux:
@@ -58,14 +59,18 @@ accepts the license agreement, the unsigned package and the access grants for yo
 the service is **Healthy**.
 
 1. Download or clone this repository.
-2. Create the settings file and enter your VCFA address and user name:
+2. Download the `.tar` and its `.sha256` file from the [latest release](https://github.com/VeeamHub/veeam-service-for-vcfa/releases/latest) into the
+   repository folder, and [check the download](#check-the-download).
+3. Create the settings file and enter your VCFA address and user name:
    ```bash
    cp manage_service.example.json manage_service.json
    ```
-3. Install the newest package in `packages/`:
+4. Install the package:
    ```bash
    python3 scripts/manage_service.py install
    ```
+   With no file named, the script installs the highest-version `veeam-portal-helper-*.tar` in the
+   current folder, or else in the repository folder.
    The script asks for the password unless `manage_service.json` or `VCFA_PASSWORD` provides one.
    Add `-k` if VCFA uses a self-signed certificate.
 

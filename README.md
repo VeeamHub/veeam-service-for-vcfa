@@ -26,11 +26,12 @@ See [Configure and use](docs/CONFIGURE.md) for the details.
 
 ## 📦 Download
 
-The service package is in [packages](packages):
+Download the service package and its SHA-256 file from the [latest release](https://github.com/VeeamHub/veeam-service-for-vcfa/releases/latest). Older
+versions are under [Releases](https://github.com/VeeamHub/veeam-service-for-vcfa/releases).
 
-| Version | File | VCFA |
+| Version | Files | VCFA |
 | --- | --- | --- |
-| 0.1.0.0.38 | [veeam-portal-helper-0.1.0.0.38.tar](packages/veeam-portal-helper-0.1.0.0.38.tar) ([SHA-256](packages/veeam-portal-helper-0.1.0.0.38.tar.sha256)) | 9.1 |
+| 0.1.0.0.38 | [veeam-portal-helper-0.1.0.0.38.tar](https://github.com/VeeamHub/veeam-service-for-vcfa/releases/download/v0.1.0.0.38/veeam-portal-helper-0.1.0.0.38.tar), [veeam-portal-helper-0.1.0.0.38.tar.sha256](https://github.com/VeeamHub/veeam-service-for-vcfa/releases/download/v0.1.0.0.38/veeam-portal-helper-0.1.0.0.38.tar.sha256) | 9.1 |
 
 Check the download before you install it: see [Install](docs/INSTALL.md#check-the-download).
 
