@@ -37,7 +37,8 @@ from this machine while VCFA downloads it. See --serve-host and
 --serve-cert/--serve-key.
 
 Connection settings come from a JSON config file. The default is
-manage_service.json in the current directory, then in the repository root.
+manage_service.json in the current directory, then next to this script, then in
+the repository root. Start from scripts/manage_service.example.json.
 Command-line options and environment variables override the file:
 
   {
@@ -854,7 +855,9 @@ def find_config(path):
         if not os.path.exists(path):
             raise SystemExit("Configuration file not found: {}".format(path))
         return path
-    for candidate in (os.path.join(os.getcwd(), CONFIG_NAME), os.path.join(ROOT, CONFIG_NAME)):
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    for candidate in (os.path.join(os.getcwd(), CONFIG_NAME), os.path.join(script_dir, CONFIG_NAME),
+                      os.path.join(ROOT, CONFIG_NAME)):
         if os.path.exists(candidate):
             return candidate
     return None
@@ -898,7 +901,7 @@ def parse_args(argv=None):
     parser = argparse.ArgumentParser(
         description="Manage the Veeam Portal Helper VCF Service on VMware Cloud Foundation Automation "
                     "(upload, install, upgrade, uninstall, delete), as Service Management does in the UI.")
-    parser.add_argument("-c", "--config", help="JSON config file (default: ./%s, then the repository root)" % CONFIG_NAME)
+    parser.add_argument("-c", "--config", help="JSON config file (default: ./%s, then the scripts folder, then the repository root)" % CONFIG_NAME)
     parser.add_argument("--url", help="VCFA base URL, e.g. https://vcfa.example.com")
     parser.add_argument("--username", help="provider administrator user name")
     parser.add_argument("--org", help="organization to log in to (default: System)")

@@ -10,7 +10,7 @@ It needs only **Python 3.8 or later**, with no extra packages.
 ## Settings
 
 ```bash
-cp manage_service.example.json manage_service.json
+cp scripts/manage_service.example.json scripts/manage_service.json
 ```
 
 ```json
@@ -33,9 +33,9 @@ cp manage_service.example.json manage_service.json
 | `apiVersion` | API version sent in the `Accept` header |
 | `verifySsl` | `false` for a self-signed VCFA certificate |
 
-The script looks for `manage_service.json` in the current folder, then in the repository root. Use
-`-c` to choose another file. `manage_service.json` is ignored by git because it can contain
-credentials.
+The script looks for `manage_service.json` in the current folder, then in `scripts/`, then in the
+repository root. Use `-c` to choose another file. `manage_service.json` is ignored by git because it
+can contain credentials.
 
 These override the file:
 

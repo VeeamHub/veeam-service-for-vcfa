@@ -63,7 +63,7 @@ the service is **Healthy**.
    repository folder, and [check the download](#check-the-download).
 3. Create the settings file and enter your VCFA address and user name:
    ```bash
-   cp manage_service.example.json manage_service.json
+   cp scripts/manage_service.example.json scripts/manage_service.json
    ```
 4. Install the package:
    ```bash
