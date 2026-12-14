@@ -15,12 +15,12 @@ The service package is **not signed**, so VCFA shows it as unsigned during the i
 ## Check the download
 
 Download the newest `.tar` and its `.sha256` file from [packages](../packages) into the same folder.
-Then run this in that folder, with the version you downloaded in place of `x.x.x.x.x`.
+Then run this in that folder.
 
 macOS and Linux:
 
 ```bash
-shasum -a 256 -c veeam-portal-helper-x.x.x.x.x.tar.sha256
+shasum -a 256 -c veeam-portal-helper-0.1.0.0.38.tar.sha256
 ```
 
 The output ends with `OK`.
@@ -28,7 +28,7 @@ The output ends with `OK`.
 Windows (PowerShell):
 
 ```powershell
-(Get-FileHash .\veeam-portal-helper-x.x.x.x.x.tar -Algorithm SHA256).Hash -eq (Get-Content .\veeam-portal-helper-x.x.x.x.x.tar.sha256).Split(' ')[0]
+(Get-FileHash .\veeam-portal-helper-0.1.0.0.38.tar -Algorithm SHA256).Hash -eq (Get-Content .\veeam-portal-helper-0.1.0.0.38.tar.sha256).Split(' ')[0]
 ```
 
 The output is `True`. If it isn't, download the file again.
