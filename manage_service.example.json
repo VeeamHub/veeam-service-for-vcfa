@@ -1,0 +1,8 @@
+{
+  "vcfaUrlBase": "https://vcfa.example.com",
+  "username": "administrator",
+  "org": "System",
+  "password": "",
+  "apiVersion": "9.1.0",
+  "verifySsl": true
+}
